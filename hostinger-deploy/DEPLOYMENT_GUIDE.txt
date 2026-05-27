@@ -1,0 +1,116 @@
+═══════════════════════════════════════════════════════
+  CHAIN-IQ — HOSTINGER DEPLOYMENT GUIDE
+═══════════════════════════════════════════════════════
+
+WHAT'S INCLUDED
+───────────────
+  index.html + static/   React frontend (user wallet + admin CRM)
+  api/                   PHP backend + SQLite database (pre-loaded with data)
+  .htaccess              Apache routing rules (pre-configured)
+  api/setup.php          Setup wizard — delete after use!
+
+  The database comes pre-loaded with:
+    • 2  Super Admin accounts (ready to log in)
+    • 33 staff accounts (Office Managers, Team Leaders, Agents)
+    • 104 client/user accounts
+    • Offices, teams, leads, transaction history
+
+═══════════════════════════════════════════════════════
+STEP 1 — UPLOAD FILES
+═══════════════════════════════════════════════════════
+Upload ALL contents of this ZIP to your Hostinger public_html/ folder.
+
+After uploading, public_html/ should look like:
+  public_html/
+    .htaccess        ← must be uploaded (enable "show hidden files")
+    index.html
+    static/
+    api/
+    DEPLOYMENT_GUIDE.txt
+
+═══════════════════════════════════════════════════════
+STEP 2 — SET FOLDER PERMISSIONS
+═══════════════════════════════════════════════════════
+In Hostinger File Manager, right-click each folder → Permissions:
+
+  api/storage/              →  755
+  api/storage/cache/        →  755
+  api/storage/uploads/      →  755
+  api/storage/audit_exports →  755
+
+═══════════════════════════════════════════════════════
+STEP 3 — RUN SETUP WIZARD (first time only)
+═══════════════════════════════════════════════════════
+Visit in your browser:
+
+  https://yourdomain.com/api/setup.php?token=chainiq-setup-2024
+
+This checks PHP extensions, confirms storage is writable,
+and lets you create additional admin accounts if needed.
+
+DELETE api/setup.php after you're done — it's a security risk.
+
+═══════════════════════════════════════════════════════
+LOGIN CREDENTIALS
+═══════════════════════════════════════════════════════
+
+ADMIN PANEL  →  https://yourdomain.com/admin
+
+  Super Admin (main):
+    Email:    admin@chain-iq.local
+    Password: Admin123!
+
+  Super Admin (alternate):
+    Email:    sa@chainiq.local
+    Password: ChainIQ!2026
+
+  Office Managers:
+    james.whitford@chainiq.local   / ChainIQ!2026
+    sophia.martinez@chainiq.local  / ChainIQ!2026
+    daniel.chen@chainiq.local      / ChainIQ!2026
+
+  Team Leaders & Agents: all use password  ChainIQ!2026
+    (see full list in admin → Staff panel)
+
+──────────────────────────────────────────────────────
+
+USER APP  →  https://yourdomain.com
+
+  Sample client accounts (104 total):
+    alexander.anderson@example.com  / newlead456
+    sophia.harris@example.com       / lead123
+    william.owens@example.com       / lead123
+    isabella.vargas@example.com     / lead123
+    michael.dixon@example.com       / lead123
+
+  All remaining clients use password:  lead123
+
+  New clients can also self-register at the Sign Up page.
+
+═══════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════
+
+Login returns 500 / "internal error"?
+  → Check api/storage/ has permission 755 and is writable.
+  → Confirm pdo_sqlite extension is enabled in Hostinger PHP settings.
+
+Blank page or 404 on /admin?
+  → Make sure .htaccess was uploaded (it's hidden — tick "show hidden files").
+  → In Hostinger hPanel ensure mod_rewrite is enabled.
+
+API calls fail (network errors)?
+  → Make sure you uploaded into public_html/ (not a subfolder).
+  → Check the .htaccess RewriteBase is not needed for your setup.
+
+"pdo_sqlite missing" in setup wizard?
+  → hPanel → Hosting → PHP Configuration → enable: pdo_sqlite, sqlite3
+
+═══════════════════════════════════════════════════════
+QUICK LINKS (replace yourdomain.com)
+═══════════════════════════════════════════════════════
+  User app:      https://yourdomain.com/
+  Admin panel:   https://yourdomain.com/admin
+  API health:    https://yourdomain.com/api/health
+  Setup wizard:  https://yourdomain.com/api/setup.php?token=chainiq-setup-2024
+═══════════════════════════════════════════════════════
